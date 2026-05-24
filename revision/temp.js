@@ -173,25 +173,22 @@ const flat = function (obj) {
   helper(obj, "", ans);
   return ans;
 };
-let ans={};
+let ans = {};
 function deepCopy(obj) {
-  for(let key in obj){
-    if(obj[key]==null || obj[key]==undefined){
-      ans[key]=obj[key];
-    }
-    else if(Array.isArray(obj[key])){
-      let res=[];
-      for(let i=0;i<obj[key].length;i++){
-        res[i]=deepCopy(obj[key][i]);
+  for (let key in obj) {
+    if (obj[key] == null || obj[key] == undefined) {
+      ans[key] = obj[key];
+    } else if (Array.isArray(obj[key])) {
+      let res = [];
+      for (let i = 0; i < obj[key].length; i++) {
+        res[i] = deepCopy(obj[key][i]);
       }
-      ans[key]=res;
-    }
-    else if(typeof obj[key]=='object'){
-      let res={};
-      res[key]=deepCopy(obj[key]);
-    }
-    else{
-      ans[key]=obj[key]
+      ans[key] = res;
+    } else if (typeof obj[key] == "object") {
+      let res = {};
+      res[key] = deepCopy(obj[key]);
+    } else {
+      ans[key] = obj[key];
     }
   }
   return ans;
@@ -212,3 +209,28 @@ console.log(
 //     y: { x: { w: undefined } },
 //   }),
 // );
+function deepCopy2(obj) {
+  if (obj == null || obj == undefined) {
+    return obj;
+  } else if (Array.isArray(obj)) {
+    let res = [];
+    for (let i = 0; i < obj.length; i++) {
+      res[i] = deepCopy2(obj[i]);
+    }
+  } else if (typeof obj == "object") {
+    let res = {};
+    for (let key in obj) {
+      res[key] = deepCopy2(obj[key]);
+    }
+    return res;
+  }
+  return obj;
+}
+console.log(
+  deepCopy2({
+    a: 5,
+    b: { c: { d: 8 } },
+    g: [{ e: 4 }, { f: null }, { z: "madhav" }],
+    y: { x: { w: undefined } },
+  }),
+);
